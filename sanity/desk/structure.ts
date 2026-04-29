@@ -42,6 +42,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList('pixelAsset')
                     .title('Mascots')
+                    .apiVersion('2025-02-19')
                     .filter('_type == "pixelAsset" && category == "mascot"'),
                 ),
               S.listItem()
@@ -49,6 +50,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList('pixelAsset')
                     .title('Icons')
+                    .apiVersion('2025-02-19')
                     .filter('_type == "pixelAsset" && category == "icon"'),
                 ),
               S.listItem()
@@ -56,6 +58,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList('pixelAsset')
                     .title('Heroes')
+                    .apiVersion('2025-02-19')
                     .filter('_type == "pixelAsset" && category == "hero"'),
                 ),
               S.listItem()
@@ -63,6 +66,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList('pixelAsset')
                     .title('Dividers')
+                    .apiVersion('2025-02-19')
                     .filter('_type == "pixelAsset" && category == "divider"'),
                 ),
               S.listItem()
@@ -70,6 +74,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList('pixelAsset')
                     .title('UI')
+                    .apiVersion('2025-02-19')
                     .filter('_type == "pixelAsset" && category == "ui"'),
                 ),
               S.divider(),
