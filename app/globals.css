@@ -1,26 +1,129 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
+/* ---------- Vault-tech tokens (dark default) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --vt-bg-base: #0a0a0a;
+  --vt-bg-surface: #141414;
+  --vt-bg-elevated: #1c1c1c;
+  --vt-bg-inset: #050505;
+
+  --vt-border: #2a2a2a;
+  --vt-border-strong: #3d3d3d;
+  --vt-border-focus: #00ff88;
+
+  --vt-fg-primary: #ededed;
+  --vt-fg-secondary: #a3a3a3;
+  --vt-fg-muted: #6b6b6b;
+  --vt-fg-inverse: #0a0a0a;
+
+  --vt-accent-bull: #00ff88;
+  --vt-accent-bear: #ff4444;
+  --vt-accent-amber: #ffb000;
+  --vt-accent-cyan: #00e5ff;
+  --vt-accent-magenta: #ff3dcd;
 }
 
+[data-theme='light'] {
+  --vt-bg-base: #f5f1e8;
+  --vt-bg-surface: #ffffff;
+  --vt-bg-elevated: #eee8da;
+  --vt-bg-inset: #1a1a1a;
+
+  --vt-border: #d8d2c2;
+  --vt-border-strong: #a8a08c;
+  --vt-border-focus: #006b3a;
+
+  --vt-fg-primary: #1a1a1a;
+  --vt-fg-secondary: #4a4a4a;
+  --vt-fg-muted: #7a7a7a;
+  --vt-fg-inverse: #f5f1e8;
+
+  --vt-accent-bull: #006b3a;
+  --vt-accent-bear: #c92020;
+  --vt-accent-amber: #b8770a;
+  --vt-accent-cyan: #006b7a;
+  --vt-accent-magenta: #a6177a;
+}
+
+/* ---------- Tailwind v4 theme (maps tokens to utilities) ---------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-base: var(--vt-bg-base);
+  --color-bg-surface: var(--vt-bg-surface);
+  --color-bg-elevated: var(--vt-bg-elevated);
+  --color-bg-inset: var(--vt-bg-inset);
+
+  --color-border-default: var(--vt-border);
+  --color-border-strong: var(--vt-border-strong);
+  --color-border-focus: var(--vt-border-focus);
+
+  --color-fg-primary: var(--vt-fg-primary);
+  --color-fg-secondary: var(--vt-fg-secondary);
+  --color-fg-muted: var(--vt-fg-muted);
+  --color-fg-inverse: var(--vt-fg-inverse);
+
+  --color-accent-bull: var(--vt-accent-bull);
+  --color-accent-bear: var(--vt-accent-bear);
+  --color-accent-amber: var(--vt-accent-amber);
+  --color-accent-cyan: var(--vt-accent-cyan);
+  --color-accent-magenta: var(--vt-accent-magenta);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Base ---------- */
+html {
+  background: var(--vt-bg-base);
+  color: var(--vt-fg-primary);
+  color-scheme: dark;
+}
+
+[data-theme='light'] html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Pixel art rendering helper */
+.pixel,
+.pixel img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Blinking cursor utility */
+@keyframes vt-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+.vt-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  background: var(--vt-accent-bull);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: vt-blink 1s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-cursor {
+    animation: none;
+  }
+}
+
+/* Focus ring across the app */
+:focus-visible {
+  outline: 2px solid var(--vt-border-focus);
+  outline-offset: 2px;
 }
