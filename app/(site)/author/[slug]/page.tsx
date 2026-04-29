@@ -3,15 +3,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/layout/Container'
 import { ArticleCard } from '@/components/article/ArticleCard'
-import { AUTHORS, getAuthorBySlug } from '@/lib/data/authors'
+import {
+  getAllAuthors,
+  getAuthorBySlugAsync,
+} from '@/lib/data/authors'
 import { getPostsByAuthor } from '@/lib/data/posts'
 import { authorMetadata } from '@/lib/seo/metadata'
 import { authorJsonLd, JsonLd } from '@/lib/seo/jsonld'
 
 type Params = { slug: string }
 
-export function generateStaticParams(): Params[] {
-  return AUTHORS.map((a) => ({ slug: a.slug }))
+export async function generateStaticParams(): Promise<Params[]> {
+  const authors = await getAllAuthors()
+  return authors.map((a) => ({ slug: a.slug }))
 }
 
 export async function generateMetadata({
@@ -20,7 +24,7 @@ export async function generateMetadata({
   params: Promise<Params>
 }): Promise<Metadata> {
   const { slug } = await params
-  const a = getAuthorBySlug(slug)
+  const a = await getAuthorBySlugAsync(slug)
   if (!a) return {}
   return authorMetadata(a)
 }
@@ -31,10 +35,10 @@ export default async function AuthorPage({
   params: Promise<Params>
 }) {
   const { slug } = await params
-  const author = getAuthorBySlug(slug)
+  const author = await getAuthorBySlugAsync(slug)
   if (!author) notFound()
 
-  const posts = getPostsByAuthor(author.slug)
+  const posts = await getPostsByAuthor(author.slug)
 
   return (
     <Container className="py-12 md:py-16">

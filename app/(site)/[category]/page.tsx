@@ -39,7 +39,7 @@ export default async function CategoryPage({
   const cat = getCategoryBySlug(category)
   if (!cat) notFound()
 
-  const posts = getPostsByCategory(cat.slug)
+  const posts = await getPostsByCategory(cat.slug)
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: SITE.name, url: SITE.url },

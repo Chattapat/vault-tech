@@ -2,13 +2,14 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { Container } from '@/components/layout/Container'
 import { ArticleCard } from '@/components/article/ArticleCard'
-import { TAGS, getTagBySlug } from '@/lib/data/tags'
+import { getAllTags, getTagBySlugAsync } from '@/lib/data/tags'
 import { getPostsByTag } from '@/lib/data/posts'
 
 type Params = { slug: string }
 
-export function generateStaticParams(): Params[] {
-  return TAGS.map((t) => ({ slug: t.slug }))
+export async function generateStaticParams(): Promise<Params[]> {
+  const tags = await getAllTags()
+  return tags.map((t) => ({ slug: t.slug }))
 }
 
 export async function generateMetadata({
@@ -17,7 +18,7 @@ export async function generateMetadata({
   params: Promise<Params>
 }): Promise<Metadata> {
   const { slug } = await params
-  const t = getTagBySlug(slug)
+  const t = await getTagBySlugAsync(slug)
   if (!t) return {}
   return { title: `#${t.name}` }
 }
@@ -28,10 +29,10 @@ export default async function TagPage({
   params: Promise<Params>
 }) {
   const { slug } = await params
-  const tag = getTagBySlug(slug)
+  const tag = await getTagBySlugAsync(slug)
   if (!tag) notFound()
 
-  const posts = getPostsByTag(tag.slug)
+  const posts = await getPostsByTag(tag.slug)
 
   return (
     <Container className="py-12 md:py-16">

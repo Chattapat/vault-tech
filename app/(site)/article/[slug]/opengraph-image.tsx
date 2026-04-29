@@ -1,12 +1,13 @@
 import { ImageResponse } from 'next/og'
-import { getAllPosts, getPostBySlug } from '@/lib/data/posts'
+import { getAllPostSlugs, getPostBySlug } from '@/lib/data/posts'
 
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const alt = 'Vault-tech article cover'
 
-export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }))
+export async function generateStaticParams() {
+  const slugs = await getAllPostSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
 
 const ACCENT = {
@@ -23,7 +24,7 @@ export default async function OG({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = await getPostBySlug(slug)
 
   if (!post) {
     return new ImageResponse(

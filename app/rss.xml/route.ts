@@ -13,7 +13,7 @@ function escape(text: string): string {
 }
 
 export async function GET() {
-  const posts = getAllPosts().slice(0, 30)
+  const posts = (await getAllPosts()).slice(0, 30)
   const items = posts
     .map((p) => {
       const url = absoluteUrl(`/article/${p.slug}`)

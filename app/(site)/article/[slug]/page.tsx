@@ -13,15 +13,16 @@ import {
   JsonLd,
 } from '@/lib/seo/jsonld'
 import {
-  getAllPosts,
+  getAllPostSlugs,
   getPostBySlug,
   getRelatedPosts,
 } from '@/lib/data/posts'
 
 type Params = { slug: string }
 
-export function generateStaticParams(): Params[] {
-  return getAllPosts().map((p) => ({ slug: p.slug }))
+export async function generateStaticParams(): Promise<Params[]> {
+  const slugs = await getAllPostSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
@@ -30,7 +31,7 @@ export async function generateMetadata({
   params: Promise<Params>
 }): Promise<Metadata> {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = await getPostBySlug(slug)
   if (!post) return {}
   return postMetadata(post)
 }
@@ -41,10 +42,10 @@ export default async function ArticlePage({
   params: Promise<Params>
 }) {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = await getPostBySlug(slug)
   if (!post) notFound()
 
-  const related = getRelatedPosts(post)
+  const related = await getRelatedPosts(post)
   const primaryCategory = post.categories[0]
 
   const breadcrumbs = breadcrumbJsonLd([

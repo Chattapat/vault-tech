@@ -15,9 +15,13 @@ import {
   JsonLd,
 } from '@/lib/seo/jsonld'
 
-export default function Home() {
-  const featured = getFeaturedPosts()
-  const all = getAllPosts()
+export default async function Home() {
+  const [featured, all, ...categoryPosts] = await Promise.all([
+    getFeaturedPosts(),
+    getAllPosts(),
+    ...CATEGORIES.map((c) => getPostsByCategory(c.slug)),
+  ])
+
   const heroPost = featured[0]
   const secondary = featured.slice(1, 3)
   const latest = all.filter((p) => p._id !== heroPost?._id).slice(0, 6)
@@ -41,7 +45,6 @@ export default function Home() {
         </p>
       </div>
 
-      {/* Featured grid */}
       {heroPost && (
         <section className="mt-12 grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
@@ -55,19 +58,19 @@ export default function Home() {
         </section>
       )}
 
-      {/* Latest */}
-      <section className="mt-16">
-        <SectionTitle prefix="// latest">Latest</SectionTitle>
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {latest.map((p) => (
-            <ArticleCard key={p._id} post={p} />
-          ))}
-        </div>
-      </section>
+      {latest.length > 0 && (
+        <section className="mt-16">
+          <SectionTitle prefix="// latest">Latest</SectionTitle>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {latest.map((p) => (
+              <ArticleCard key={p._id} post={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* Per-category strips */}
-      {CATEGORIES.map((c) => {
-        const posts = getPostsByCategory(c.slug).slice(0, 4)
+      {CATEGORIES.map((c, i) => {
+        const posts = categoryPosts[i].slice(0, 4)
         if (posts.length === 0) return null
         return (
           <section key={c._id} className="mt-16">

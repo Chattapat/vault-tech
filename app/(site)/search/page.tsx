@@ -20,7 +20,7 @@ export default async function SearchPage({
   const query = (q ?? '').trim().toLowerCase()
 
   const posts = query
-    ? getAllPosts().filter((p) =>
+    ? (await getAllPosts()).filter((p) =>
         [p.title, p.excerpt, p.dek ?? '']
           .join(' ')
           .toLowerCase()
