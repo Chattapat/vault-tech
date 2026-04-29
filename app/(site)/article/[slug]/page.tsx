@@ -5,6 +5,7 @@ import { ArticleHeader } from '@/components/article/ArticleHeader'
 import { ArticleCard } from '@/components/article/ArticleCard'
 import { PortableTextRenderer } from '@/components/article/PortableTextRenderer'
 import { PixelDivider } from '@/components/article/PixelDivider'
+import { NewsletterCTA } from '@/components/newsletter/NewsletterCTA'
 import { postMetadata, absoluteUrl, SITE } from '@/lib/seo/metadata'
 import {
   articleJsonLd,
@@ -77,6 +78,8 @@ export default async function ArticlePage({
             All claims are reviewed by a human editor before publication.
           </p>
         )}
+
+        <NewsletterCTA source="article-end" />
       </article>
 
       {related.length > 0 && (

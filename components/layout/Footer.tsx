@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Container } from './Container'
+import { SubscribeForm } from '@/components/newsletter/SubscribeForm'
 
 const CATEGORIES = [
   { label: 'AI Equities', href: '/ai-equities' },
@@ -14,13 +15,14 @@ const ABOUT_LINKS = [
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Disclaimer', href: '/disclaimer' },
+  { label: 'RSS', href: '/rss.xml' },
 ]
 
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border-default bg-bg-base">
       <Container className="grid gap-10 py-12 md:grid-cols-4">
-        <div>
+        <div className="md:col-span-2">
           <p className="font-mono text-sm font-bold text-accent-bull">
             vault-tech_
           </p>
@@ -28,19 +30,21 @@ export function Footer() {
             AI equities, earnings, and sector analysis — for people who think
             in tokens, GPUs, and EPS.
           </p>
+          <div className="mt-5">
+            <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">
+              // newsletter
+            </p>
+            <p className="mt-2 text-xs text-fg-secondary">
+              Weekly read. Free. No spam.
+            </p>
+            <div className="mt-3">
+              <SubscribeForm source="footer" />
+            </div>
+          </div>
         </div>
 
         <FooterColumn title="Categories" items={CATEGORIES} />
         <FooterColumn title="About" items={ABOUT_LINKS} />
-
-        <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">
-            Newsletter
-          </p>
-          <p className="mt-3 text-xs text-fg-secondary leading-relaxed">
-            Weekly read on AI capital markets. Coming soon.
-          </p>
-        </div>
       </Container>
 
       <div className="border-t border-border-default">
