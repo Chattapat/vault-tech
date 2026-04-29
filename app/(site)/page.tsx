@@ -9,6 +9,11 @@ import {
   getPostsByCategory,
 } from '@/lib/data/posts'
 import { CATEGORIES } from '@/lib/data/categories'
+import {
+  websiteJsonLd,
+  organizationJsonLd,
+  JsonLd,
+} from '@/lib/seo/jsonld'
 
 export default function Home() {
   const featured = getFeaturedPosts()
@@ -19,6 +24,9 @@ export default function Home() {
 
   return (
     <Container className="py-12 md:py-16">
+      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={organizationJsonLd()} />
+
       {/* Hero */}
       <div className="max-w-3xl">
         <p className="font-mono text-xs text-fg-muted">$ vault-tech --news</p>

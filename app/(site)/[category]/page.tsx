@@ -5,6 +5,12 @@ import { ArticleCard } from '@/components/article/ArticleCard'
 import { Badge } from '@/components/ui/Badge'
 import { CATEGORIES, getCategoryBySlug } from '@/lib/data/categories'
 import { getPostsByCategory } from '@/lib/data/posts'
+import { categoryMetadata, absoluteUrl, SITE } from '@/lib/seo/metadata'
+import {
+  breadcrumbJsonLd,
+  categoryJsonLd,
+  JsonLd,
+} from '@/lib/seo/jsonld'
 
 type Params = { category: string }
 
@@ -20,10 +26,7 @@ export async function generateMetadata({
   const { category } = await params
   const cat = getCategoryBySlug(category)
   if (!cat) return {}
-  return {
-    title: cat.name,
-    description: cat.description,
-  }
+  return categoryMetadata(cat)
 }
 
 export default async function CategoryPage({
@@ -37,8 +40,16 @@ export default async function CategoryPage({
 
   const posts = getPostsByCategory(cat.slug)
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: SITE.name, url: SITE.url },
+    { name: cat.name, url: absoluteUrl(`/${cat.slug}`) },
+  ])
+
   return (
     <Container className="py-12 md:py-16">
+      <JsonLd data={categoryJsonLd(cat)} />
+      <JsonLd data={breadcrumbs} />
+
       <header className="max-w-3xl">
         <p className="font-mono text-xs text-fg-muted">
           $ vault-tech / {cat.slug}

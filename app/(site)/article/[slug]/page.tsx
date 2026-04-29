@@ -5,6 +5,12 @@ import { ArticleHeader } from '@/components/article/ArticleHeader'
 import { ArticleCard } from '@/components/article/ArticleCard'
 import { PortableTextRenderer } from '@/components/article/PortableTextRenderer'
 import { PixelDivider } from '@/components/article/PixelDivider'
+import { postMetadata, absoluteUrl, SITE } from '@/lib/seo/metadata'
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  JsonLd,
+} from '@/lib/seo/jsonld'
 import {
   getAllPosts,
   getPostBySlug,
@@ -25,17 +31,7 @@ export async function generateMetadata({
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) return {}
-  return {
-    title: post.title,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.publishedAt,
-      authors: [post.author.name],
-    },
-  }
+  return postMetadata(post)
 }
 
 export default async function ArticlePage({
@@ -48,9 +44,26 @@ export default async function ArticlePage({
   if (!post) notFound()
 
   const related = getRelatedPosts(post)
+  const primaryCategory = post.categories[0]
+
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: SITE.name, url: SITE.url },
+    ...(primaryCategory
+      ? [
+          {
+            name: primaryCategory.name,
+            url: absoluteUrl(`/${primaryCategory.slug}`),
+          },
+        ]
+      : []),
+    { name: post.title, url: absoluteUrl(`/article/${post.slug}`) },
+  ])
 
   return (
     <Container className="py-12 md:py-16">
+      <JsonLd data={articleJsonLd(post)} />
+      <JsonLd data={breadcrumbs} />
+
       <article className="mx-auto max-w-2xl">
         <ArticleHeader post={post} />
 

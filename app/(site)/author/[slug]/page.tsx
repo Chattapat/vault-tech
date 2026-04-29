@@ -5,6 +5,8 @@ import { Container } from '@/components/layout/Container'
 import { ArticleCard } from '@/components/article/ArticleCard'
 import { AUTHORS, getAuthorBySlug } from '@/lib/data/authors'
 import { getPostsByAuthor } from '@/lib/data/posts'
+import { authorMetadata } from '@/lib/seo/metadata'
+import { authorJsonLd, JsonLd } from '@/lib/seo/jsonld'
 
 type Params = { slug: string }
 
@@ -20,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params
   const a = getAuthorBySlug(slug)
   if (!a) return {}
-  return { title: a.name, description: a.bio }
+  return authorMetadata(a)
 }
 
 export default async function AuthorPage({
@@ -36,6 +38,8 @@ export default async function AuthorPage({
 
   return (
     <Container className="py-12 md:py-16">
+      <JsonLd data={authorJsonLd(author)} />
+
       <header className="max-w-3xl">
         <p className="font-mono text-xs text-fg-muted">
           $ vault-tech / author / {author.slug}
