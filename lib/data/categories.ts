@@ -1,4 +1,13 @@
-import type { Category } from '@/lib/types'
+import type { Category, PixelAsset } from '@/lib/types'
+
+const pixelIcon = (slug: string, alt: string): PixelAsset => ({
+  _id: `pixel.category-${slug}`,
+  name: `category-${slug}`,
+  image: { src: `/pixel/category-${slug}.svg`, alt },
+  width: 16,
+  category: 'icon',
+  alt,
+})
 
 /**
  * The 5 locked categories — see [[Vault-tech/01 - Requirements#6]].
@@ -13,6 +22,7 @@ export const CATEGORIES: Category[] = [
       'Coverage of individual AI-exposed public companies — semis, hyperscalers, and AI-native businesses.',
     accentToken: 'bull',
     order: 1,
+    pixelIcon: pixelIcon('ai-equities', 'AI Equities — rising bars chart'),
   },
   {
     _id: 'cat.earnings',
@@ -22,6 +32,7 @@ export const CATEGORIES: Category[] = [
       'Quarterly results, guidance, and analyst takes — focused on AI-relevant tickers.',
     accentToken: 'amber',
     order: 2,
+    pixelIcon: pixelIcon('earnings', 'Earnings — calendar with magnifier'),
   },
   {
     _id: 'cat.sectors',
@@ -31,6 +42,7 @@ export const CATEGORIES: Category[] = [
       'Semis, cloud / hyperscaler infra, model labs, robotics, edge AI, AI-native SaaS.',
     accentToken: 'cyan',
     order: 3,
+    pixelIcon: pixelIcon('sectors', 'Sectors — stacked boxes'),
   },
   {
     _id: 'cat.macro',
@@ -40,6 +52,7 @@ export const CATEGORIES: Category[] = [
       'Chip export controls, capex cycles, regulation, geopolitics impacting AI capital flows.',
     accentToken: 'magenta',
     order: 4,
+    pixelIcon: pixelIcon('macro', 'Macro — globe with circuit grid'),
   },
   {
     _id: 'cat.themes-etfs',
@@ -49,6 +62,7 @@ export const CATEGORIES: Category[] = [
       'Thematic baskets, ETFs (BOTZ, AIQ, ROBO), index plays, factor exposure.',
     accentToken: 'bear',
     order: 5,
+    pixelIcon: pixelIcon('themes-etfs', 'Themes & ETFs — basket of charts'),
   },
 ]
 

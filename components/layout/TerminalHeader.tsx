@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Container } from './Container'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { BlinkingCursor } from '@/components/pixel/BlinkingCursor'
@@ -18,7 +19,15 @@ export function TerminalHeader() {
         <Link
           href="/"
           className="flex items-center gap-2 font-mono text-sm font-bold tracking-tight"
+          aria-label="Vault-tech home"
         >
+          <Image
+            src="/pixel/logo-mark.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="pixel"
+          />
           <span className="text-accent-bull">vault-tech</span>
           <BlinkingCursor className="!h-3.5" />
         </Link>

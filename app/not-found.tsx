@@ -2,12 +2,14 @@ import Link from 'next/link'
 import { Container } from '@/components/layout/Container'
 import { TerminalFrame } from '@/components/pixel/TerminalFrame'
 import { BlinkingCursor } from '@/components/pixel/BlinkingCursor'
+import { Mascot } from '@/components/pixel/Mascot'
 
 export default function NotFound() {
   return (
     <Container className="flex flex-1 items-center py-16">
-      <div className="mx-auto max-w-xl">
-        <TerminalFrame title="vault-tech / 404">
+      <div className="mx-auto flex max-w-xl flex-col items-center text-center">
+        <Mascot name="lost-bull" size={160} className="mb-6" />
+        <TerminalFrame title="vault-tech / 404" className="w-full text-left">
           <p className="text-fg-muted">{'> error: page not found'}</p>
           <p className="mt-2 text-fg-primary">
             {'  the requested route does not exist.'}

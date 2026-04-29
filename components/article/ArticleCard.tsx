@@ -3,6 +3,7 @@ import type { Post } from '@/lib/types'
 import { Card, CardBody } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { TickerChip } from '@/components/ui/Chip'
+import { CategoryIcon } from '@/components/pixel/CategoryIcon'
 import { formatDate } from '@/lib/utils/format'
 
 export function ArticleCard({
@@ -25,6 +26,11 @@ export function ArticleCard({
           <div className="flex flex-wrap items-center gap-2">
             {primaryCategory && (
               <Badge tone={primaryCategory.accentToken}>
+                <CategoryIcon
+                  category={primaryCategory}
+                  size={12}
+                  className="mr-0.5"
+                />
                 {primaryCategory.name}
               </Badge>
             )}

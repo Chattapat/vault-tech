@@ -11,6 +11,7 @@ import {
   categoryJsonLd,
   JsonLd,
 } from '@/lib/seo/jsonld'
+import { CategoryIcon } from '@/components/pixel/CategoryIcon'
 
 type Params = { category: string }
 
@@ -55,6 +56,7 @@ export default async function CategoryPage({
           $ vault-tech / {cat.slug}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
+          <CategoryIcon category={cat} size={48} />
           <h1 className="font-mono text-3xl font-bold tracking-tight md:text-4xl">
             {cat.name}
           </h1>
