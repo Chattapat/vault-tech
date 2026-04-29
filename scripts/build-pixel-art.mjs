@@ -4,8 +4,7 @@
  *
  * Each design is a string array of equal-length rows. Characters map to
  * a colour key in PALETTE; "." or " " is transparent. Output goes to
- * /public/pixel/<name>.svg as a 1:1 pixel grid. Render with image-rendering:
- * pixelated to avoid blur at large sizes.
+ * /public/pixel/<name>.svg as a 1:1 pixel grid.
  *
  * Run: node scripts/build-pixel-art.mjs
  */
@@ -17,21 +16,43 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.resolve(__dirname, '../public/pixel')
 
 const PALETTE = {
-  G: '#00FF88', // bull
-  R: '#FF4444', // bear
-  Y: '#FFB000', // amber
-  C: '#00E5FF', // cyan
-  M: '#FF3DCD', // magenta
-  W: '#EDEDED', // primary fg
-  L: '#A3A3A3', // secondary fg
-  D: '#2A2A2A', // border
-  K: '#0A0A0A', // bg base
+  // greens (bull, AI equities)
+  L: '#5FFFB0', // light
+  G: '#00FF88', // mid (token: bull)
+  D: '#00A65A', // dark
+  N: '#006B3A', // darkest
+
+  // reds (bear, themes-etfs)
+  l: '#FF9999', // light red
+  R: '#FF4444', // mid (token: bear)
+  r: '#C92020', // dark
+  p: '#7A0000', // darkest
+
+  // ambers
+  Y: '#FFB000', // mid
+  y: '#FFD86B', // light
+  o: '#A86A00', // dark
+
+  // cyans
+  C: '#00E5FF', // mid
+  c: '#7FF0FF', // light
+  i: '#0088B0', // dark
+
+  // magentas
+  M: '#FF3DCD', // mid
+  m: '#FF99E0', // light
+  e: '#9A1A7A', // dark
+
+  // neutrals
+  W: '#EDEDED',
+  w: '#A3A3A3',
+  K: '#0A0A0A', // black
+  s: '#2A2A2A', // shadow
 }
 
-function gridToSvg(grid, viewBoxScale = 1) {
+function gridToSvg(grid) {
   const h = grid.length
   const w = grid[0].length
-  // Group horizontal runs of the same colour into single rects.
   const rects = []
   for (let y = 0; y < h; y++) {
     const row = grid[y]
@@ -50,273 +71,340 @@ function gridToSvg(grid, viewBoxScale = 1) {
       x = runEnd
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * viewBoxScale}" height="${h * viewBoxScale}" shape-rendering="crispEdges">${rects.join('')}</svg>\n`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" shape-rendering="crispEdges">${rects.join('')}</svg>\n`
 }
 
 // ----------------------------------------------------------------------
-// Designs
+// Logo "V" mark — chunky pixel V with sheen highlight
 // ----------------------------------------------------------------------
-
-// Logo "V" mark — chunky pixel V, 16×16, bull-green
 const LOGO_MARK = [
   '................',
   'GGG..........GGG',
-  'GGG..........GGG',
-  '.GGG........GGG.',
-  '.GGG........GGG.',
-  '..GGG......GGG..',
-  '..GGG......GGG..',
-  '...GGG....GGG...',
-  '...GGG....GGG...',
-  '....GGG..GGG....',
-  '....GGG..GGG....',
-  '.....GGGGGG.....',
-  '.....GGGGGG.....',
-  '......GGGG......',
-  '......GGGG......',
+  'LGG..........GGN',
+  '.LGG........GGN.',
+  '.LGG........GGN.',
+  '..LGG......GGN..',
+  '..LGG......GGN..',
+  '...LGG....GGN...',
+  '...LGG....GGN...',
+  '....LGG..GGN....',
+  '....LGG..GGN....',
+  '.....LGGGGN.....',
+  '.....LGGGGN.....',
+  '......LGGN......',
+  '......LGGN......',
   '................',
 ]
 
-// Same V but in a 32×32 frame for favicon at higher resolution
 const LOGO_MARK_32 = [
   '................................',
   '................................',
   '..GGGG....................GGGG..',
-  '..GGGG....................GGGG..',
-  '..GGGG....................GGGG..',
-  '..GGGG....................GGGG..',
-  '...GGGG..................GGGG...',
-  '...GGGG..................GGGG...',
-  '...GGGG..................GGGG...',
-  '....GGGG................GGGG....',
-  '....GGGG................GGGG....',
-  '....GGGG................GGGG....',
-  '.....GGGG..............GGGG.....',
-  '.....GGGG..............GGGG.....',
-  '......GGGG............GGGG......',
-  '......GGGG............GGGG......',
-  '......GGGG............GGGG......',
-  '.......GGGG..........GGGG.......',
-  '.......GGGG..........GGGG.......',
-  '........GGGG........GGGG........',
-  '........GGGG........GGGG........',
-  '.........GGGG......GGGG.........',
-  '.........GGGG......GGGG.........',
-  '..........GGGG....GGGG..........',
-  '..........GGGGGGGGGGGG..........',
-  '...........GGGGGGGGGG...........',
-  '............GGGGGGGG............',
-  '.............GGGGGG.............',
-  '..............GGGG..............',
-  '..............GGGG..............',
-  '...............GG...............',
+  '..LGGG....................GGGN..',
+  '..LGGG....................GGGN..',
+  '..LGGG....................GGGN..',
+  '...LGGG..................GGGN...',
+  '...LGGG..................GGGN...',
+  '...LGGG..................GGGN...',
+  '....LGGG................GGGN....',
+  '....LGGG................GGGN....',
+  '....LGGG................GGGN....',
+  '.....LGGG..............GGGN.....',
+  '.....LGGG..............GGGN.....',
+  '......LGGG............GGGN......',
+  '......LGGG............GGGN......',
+  '......LGGG............GGGN......',
+  '.......LGGG..........GGGN.......',
+  '.......LGGG..........GGGN.......',
+  '........LGGG........GGGN........',
+  '........LGGG........GGGN........',
+  '.........LGGG......GGGN.........',
+  '.........LGGG......GGGN.........',
+  '..........LGGG....GGGN..........',
+  '..........LGGGGGGGGGGN..........',
+  '...........LGGGGGGGGN...........',
+  '............LGGGGGGN............',
+  '.............LGGGGN.............',
+  '..............LGGN..............',
+  '..............LGGN..............',
+  '...............NN...............',
   '................................',
 ]
 
-// AI Equities — rising bars (4 bars increasing height)
+// ----------------------------------------------------------------------
+// Category icons — 16×16 — each in the category's accent palette
+// ----------------------------------------------------------------------
+
 const ICON_AI_EQUITIES = [
   '................',
-  '............GG..',
-  '............GG..',
-  '.........GG.GG..',
-  '.........GG.GG..',
-  '......GG.GG.GG..',
-  '......GG.GG.GG..',
-  '...GG.GG.GG.GG..',
-  '...GG.GG.GG.GG..',
-  '...GG.GG.GG.GG..',
-  '...GG.GG.GG.GG..',
-  '...GG.GG.GG.GG..',
-  '...GG.GG.GG.GG..',
-  '................',
-  '................',
+  '............LL..',
+  '............LG..',
+  '.........LL.LG..',
+  '.........LG.GG..',
+  '......LL.GG.GD..',
+  '......LG.GG.GD..',
+  '...LL.GG.GG.GD..',
+  '...LG.GG.GD.GD..',
+  '...GG.GD.GD.GD..',
+  '...GD.GD.GD.GD..',
+  '..NNNNNNNNNNNNN.',
+  '..N.N.N.N.N.N.N.',
+  '..NNNNNNNNNNNNN.',
+  '...N..N..N..N...',
   '................',
 ]
 
-// Earnings — calendar with magnifier
 const ICON_EARNINGS = [
   '................',
-  '..YYYYYYYYY.....',
-  '..Y.......Y.....',
-  '..YYYYYYYYY.....',
-  '..Y.Y.Y.Y.Y.....',
-  '..YYYYYYYYY.....',
-  '..Y.Y.Y.Y.Y.....',
-  '..YYYYYYYYY..YY.',
-  '..Y.Y.Y.Y.Y.Y..Y',
-  '..YYYYYYYYY.Y..Y',
-  '............YYYY',
-  '..............YY',
-  '...............Y',
+  '..yyyyyyyyy.....',
+  '..yYYYYYYYy.....',
+  '..yYooooYYy.....',
+  '..yYYYYYYYy....y',
+  '..yYoYoYoYy...yy',
+  '..yYYYYYYYy..ooy',
+  '..yYoYoYoYy..oyo',
+  '..yYYYYYYYy..yoo',
+  '..yyyyyyyyy...yy',
+  '...............y',
+  '................',
+  '................',
   '................',
   '................',
   '................',
 ]
 
-// Sectors — stacked boxes
 const ICON_SECTORS = [
   '................',
-  '...CCCCCCCCC....',
-  '...C.......C....',
-  '...CCCCCCCCC....',
-  '..CCCCCCCCCCC...',
-  '..C.........C...',
-  '..CCCCCCCCCCC...',
-  '.CCCCCCCCCCCCC..',
-  '.C...........C..',
-  '.CCCCCCCCCCCCC..',
-  'CCCCCCCCCCCCCCC.',
-  'C.............C.',
-  'CCCCCCCCCCCCCCC.',
+  '....cccccccc....',
+  '....cCCCCCCi....',
+  '....cCCCCCCi....',
+  '....iiiiiiii....',
+  '...ccccccccc....',
+  '...cCCCCCCCi....',
+  '...cCCCCCCCi....',
+  '...iiiiiiiii....',
+  '..ccccccccccc...',
+  '..cCCCCCCCCCi...',
+  '..cCCCCCCCCCi...',
+  '..iiiiiiiiiii...',
   '................',
   '................',
   '................',
 ]
 
-// Macro — globe with crosshatch
 const ICON_MACRO = [
   '................',
-  '....MMMMMMMM....',
-  '..MM........MM..',
-  '..M..M....M..M..',
-  '.M...M....M...M.',
-  '.MMMMMMMMMMMMMM.',
-  '.M...M....M...M.',
-  '.M...M....M...M.',
-  '.MMMMMMMMMMMMMM.',
-  '.M...M....M...M.',
-  '.M...M....M...M.',
-  '..M..M....M..M..',
-  '..MM........MM..',
-  '....MMMMMMMM....',
+  '....mmMMMMmm....',
+  '..mmMeMMMeMmm...',
+  '.mMMeMMMMMeMMm..',
+  '.MMeMMMMMMMeMM..',
+  '.MMMMMMMMMMMMM..',
+  '.MeMMMMMMMMMeM..',
+  '.MeMMMMMMMMMeM..',
+  '.MMMMMMMMMMMMM..',
+  '.MeMMMMMMMMMeM..',
+  '.MMeMMMMMMMeMM..',
+  '.mMMeMMMMMeMMm..',
+  '..mmMeMMMeMmm...',
+  '....mmMMMMmm....',
   '................',
   '................',
 ]
 
-// Themes & ETFs — basket with bars inside
 const ICON_THEMES_ETFS = [
   '................',
-  '................',
-  '...R........R...',
-  '....R......R....',
+  '...l........l...',
+  '....l......l....',
   '....RRRRRRRR....',
-  '....R...R..R....',
-  '....R.R.R..R....',
-  '....RRR.RRRR....',
+  '....RrRRRRrR....',
+  '....RrRrrRrR....',
+  '....RrRrrRrR....',
+  '....RrRrrRrR....',
+  '....RrRrrRrR....',
+  '....RrrrrrrR....',
   '....RRRRRRRR....',
-  '....R......R....',
-  '....RRRRRRRR....',
-  '.....R....R.....',
+  '....rrrrrrrr....',
+  '.....rRRRRr.....',
   '......RRRR......',
   '................',
   '................',
-  '................',
 ]
 
-// Bull mascot — 32×32, profile silhouette
+// ----------------------------------------------------------------------
+// Mascots — 32×32 with 3-tone shading and richer detail
+// ----------------------------------------------------------------------
+
 const MASCOT_BULL = [
   '................................',
   '................................',
-  '......GG..............GG........',
-  '.....GGGG............GGGG.......',
-  '.....GGGGG..........GGGGG.......',
-  '......GGGGGGG....GGGGGGG........',
-  '.......GGGGGGGGGGGGGGGG.........',
-  '........GGGGGGGGGGGGGG..........',
-  '.........GGGGGGGGGGGG...........',
-  '........GGKKGGGGGGKKGG..........',
-  '........GGKKGGGGGGKKGG..........',
-  '.........GGGGGGGGGGGG...........',
-  '..........GGGRRRRGGG............',
-  '..........GGGGGGGGGG............',
-  '...........GGGGGGGG.............',
-  '...........GGGGGGGG.............',
-  '..........GGGGGGGGGG............',
-  '.........GGGGGGGGGGGG...........',
-  '........GGGGGGGGGGGGGG..........',
-  '.......GGGGGGGGGGGGGGGG.........',
-  '......GGGGGGGGGGGGGGGGGG........',
-  '......GGGGGGGGGGGGGGGGGG........',
-  '......GGGGGGGGGGGGGGGGGG........',
-  '......GGGG..GGGGGGGG..GGGG......',
-  '......GGGG..GGGGGGGG..GGGG......',
-  '......GGGG..GGGGGGGG..GGGG......',
-  '......GGGG..GGGGGGGG..GGGG......',
-  '......GGGG..GGGGGGGG..GGGG......',
-  '......GGGG..GGGGGGGG..GGGG......',
-  '......GGGG..GGGGGGGG..GGGG......',
+  '....NN....................NN....',
+  '....NN....................NN....',
+  '....DDLL................LDD.....',
+  '...NDDLL..............LLDDN.....',
+  '...NDDLLLLLLLLLLLLLLLLLLDDN.....',
+  '....DDGGGGGGGGGGGGGGGGGGGDD.....',
+  '....DGGLLLLLLLLLLLLLLLLLLLDD....',
+  '....DGGGGGGGGGGGGGGGGGGGGGDD....',
+  '....DGKKGGGGGGGGGGGGGGGKKGDD....',
+  '....DGKKGGGGGGGGGGGGGGGKKGDD....',
+  '....DGGGGGGGGGGGGGGGGGGGGGDD....',
+  '....DDGGGGGRRRRRRRRRRGGGGDD.....',
+  '.....DDGGGRRRRRRRRRRRRGGGDD.....',
+  '......DDGGRRRRRRRRRRRRGGDD......',
+  '......DDGGGRRRRRRRRRRGGGDD......',
+  '......DDGGGGGKKKKKKGGGGGDD......',
+  '.......DDGGGGKKKKKKGGGGDD.......',
+  '........DDGGGGGGGGGGGGDD........',
+  '.........DDGGGGGGGGGGDD.........',
+  '..........DDGGGGGGGGDD..........',
+  '...........DDDDDDDDDD...........',
+  '...........DGGGGGGGGD...........',
+  '...........DGGGGGGGGD...........',
+  '...........DGGGGGGGGD...........',
+  '..........DDGGGGGGGGDD..........',
+  '..........DD......DDDD..........',
+  '..........NN.......NN...........',
+  '..........NN.......NN...........',
   '................................',
   '................................',
 ]
 
-// Bear mascot — same silhouette in red, eyes closed (inverted bar)
 const MASCOT_BEAR = [
   '................................',
   '................................',
-  '......RR..............RR........',
-  '.....RRRR............RRRR.......',
-  '.....RRRRR..........RRRRR.......',
-  '......RRRRRRR....RRRRRRR........',
-  '.......RRRRRRRRRRRRRRRR.........',
-  '........RRRRRRRRRRRRRR..........',
-  '.........RRRRRRRRRRRR...........',
-  '........RRKKRRRRRRKKRR..........',
-  '........RRKKRRRRRRKKRR..........',
-  '.........RRRRRRRRRRRR...........',
-  '..........RRRGGGGRRR............',
-  '..........RRRRRRRRRR............',
-  '...........RRRRRRRR.............',
-  '...........RRRRRRRR.............',
-  '..........RRRRRRRRRR............',
-  '.........RRRRRRRRRRRR...........',
-  '........RRRRRRRRRRRRRR..........',
-  '.......RRRRRRRRRRRRRRRR.........',
-  '......RRRRRRRRRRRRRRRRRR........',
-  '......RRRRRRRRRRRRRRRRRR........',
-  '......RRRRRRRRRRRRRRRRRR........',
-  '......RRRR..RRRRRRRR..RRRR......',
-  '......RRRR..RRRRRRRR..RRRR......',
-  '......RRRR..RRRRRRRR..RRRR......',
-  '......RRRR..RRRRRRRR..RRRR......',
-  '......RRRR..RRRRRRRR..RRRR......',
-  '......RRRR..RRRRRRRR..RRRR......',
-  '......RRRR..RRRRRRRR..RRRR......',
+  '...pppp................pppp.....',
+  '..pprrpp..............pprrpp....',
+  '..prRRrp..............prRRrp....',
+  '..prRRrp..............prRRrp....',
+  '..pprrpp..............pprrpp....',
+  '...pRRRRRRRRRRRRRRRRRRRRRRp.....',
+  '...rRRllllllllllllllllllllRr....',
+  '...rRRRRRRRRRRRRRRRRRRRRRRRr....',
+  '...rRRKKRRRRRRRRRRRRRRRKKRRr....',
+  '...rRRKKRRRRRRRRRRRRRRRKKRRr....',
+  '...rRRRRRRRRRRRRRRRRRRRRRRRr....',
+  '....rRRRRRGGGGGGGGGGRRRRRRr.....',
+  '.....rRRRGGGGGGGGGGGGRRRRr......',
+  '......rRRGGGGGGGGGGGGRRRr.......',
+  '......rRRRGGGGGGGGGGRRRRr.......',
+  '......rRRRRRKKKKKKRRRRRRr.......',
+  '.......rRRRRKKKKKKRRRRr.........',
+  '........rRRRRRRRRRRRRr..........',
+  '.........rRRRRRRRRRRr...........',
+  '..........rRRRRRRRRr............',
+  '...........rrrrrrrrr............',
+  '...........rRRRRRRRr............',
+  '...........rRRRRRRRr............',
+  '...........rRRRRRRRr............',
+  '..........rrRRRRRRRrr...........',
+  '..........rr......rrr...........',
+  '..........pp.......pp...........',
+  '..........pp.......pp...........',
   '................................',
   '................................',
 ]
 
-// Lost-bull (404) — same as bull but with X eyes (using D for darker pixels)
 const MASCOT_LOST_BULL = [
   '................................',
   '................................',
-  '......LL..............LL........',
-  '.....LLLL............LLLL.......',
-  '.....LLLLL..........LLLLL.......',
-  '......LLLLLLL....LLLLLLL........',
-  '.......LLLLLLLLLLLLLLLL.........',
-  '........LLLLLLLLLLLLLL..........',
-  '.........LLLLLLLLLLLL...........',
-  '........LLDLLLLLLLLDLL..........',
-  '........LLLDLLLLLLDLLL..........',
-  '.........LLLLLLLLLLLL...........',
-  '..........LLLDDDDDLLL...........',
-  '..........LLLDDDDDLLL...........',
-  '...........LLLLLLLL.............',
-  '...........LLLLLLLL.............',
-  '..........LLLLLLLLLL............',
-  '.........LLLLLLLLLLLL...........',
-  '........LLLLLLLLLLLLLL..........',
-  '.......LLLLLLLLLLLLLLLL.........',
-  '......LLLLLLLLLLLLLLLLLL........',
-  '......LLLLLLLLLLLLLLLLLL........',
-  '......LLLLLLLLLLLLLLLLLL........',
-  '......LLLL..LLLLLLLL..LLLL......',
-  '......LLLL..LLLLLLLL..LLLL......',
-  '......LLLL..LLLLLLLL..LLLL......',
-  '......LLLL..LLLLLLLL..LLLL......',
-  '......LLLL..LLLLLLLL..LLLL......',
-  '......LLLL..LLLLLLLL..LLLL......',
-  '......LLLL..LLLLLLLL..LLLL......',
+  '....ss....................ss....',
+  '....ss....................ss....',
+  '....DDww................wDD.....',
+  '...sDDww..............wwDDs.....',
+  '...sDDwwwwwwwwwwwwwwwwwwDDs.....',
+  '....DDwwwwwwwwwwwwwwwwwwwDD.....',
+  '....DwwwwwwwwwwwwwwwwwwwwwDD....',
+  '....DwwwwwwwwwwwwwwwwwwwwwwDD...',
+  '....DwKsKwwwwwwwwwwwwwwsKsKwDD..',
+  '....DwsKswwwwwwwwwwwwwwsKswwDD..',
+  '....DwwwwwwwwwwwwwwwwwwwwwwwDD..',
+  '....DDwwwwwsssssssssswwwwwDD....',
+  '.....DDwwwsssssssssssswwwDD.....',
+  '......DDwwsssssssssssswwDD......',
+  '......DDwwwsssssssssswwwDD......',
+  '......DDwwwwwsKsKsKsKwwwwDD.....',
+  '.......DDwwwwsKsKsKsKwwwDD......',
+  '........DDwwwwwwwwwwwwwwDD......',
+  '.........DDwwwwwwwwwwwDD........',
+  '..........DDwwwwwwwwwDD.........',
+  '...........DDDDDDDDDD...........',
+  '...........DwwwwwwwwD...........',
+  '...........DwwwwwwwwD...........',
+  '...........DwwwwwwwwD...........',
+  '..........DDwwwwwwwwDD..........',
+  '..........DD......DDDD..........',
+  '..........ss.......ss...........',
+  '..........ss.......ss...........',
+  '................................',
+  '................................',
+]
+
+const MASCOT_OWL = [
+  '................................',
+  '................................',
+  '......yyyyyyyyyyyyyyyyyyyyyy....',
+  '.....yyYYYYYYYYYYYYYYYYYYYYyy...',
+  '....yYYYYYYYYYYYYYYYYYYYYYYYY...',
+  '....yYYYYYYYYYYYYYYYYYYYYYYYY...',
+  '....yYYYWWWWYYYYYYYYWWWWYYYYy...',
+  '....yYYWWWWWWYYYYYYWWWWWWYYYy...',
+  '....yYYWWKKWWYYYYYYWWKKWWYYYy...',
+  '....yYYWWKKWWYYYYYYWWKKWWYYYy...',
+  '....yYYWWWWWWYYYYYYWWWWWWYYYy...',
+  '....yYYYWWWWYYYYYYYYWWWWYYYYy...',
+  '....yYYYYYYYYYYooYYYYYYYYYYYy...',
+  '....yYYYYYYYYooooYYYYYYYYYYYy...',
+  '.....yYYYYYYYYooYYYYYYYYYYYy....',
+  '.....yYYYYYYYYYYYYYYYYYYYYYy....',
+  '......yYYYYYYYYYYYYYYYYYYYy.....',
+  '.......yYYYYYYYYYYYYYYYYYy......',
+  '........yYooooYYooooYYooooy.....',
+  '........yooYYooYYooYYooYYoy.....',
+  '........yooYYooYYooYYooYYoy.....',
+  '........yooYYooYYooYYooYYoy.....',
+  '........yYooooYYooooYYoooo......',
+  '.........yYYYYYYYYYYYYYYYy......',
+  '..........yyYYYYYYYYYYYYy.......',
+  '............yYYYYYYYYYYy........',
+  '............ooo......ooo........',
+  '............ooo......ooo........',
+  '............ooo......ooo........',
+  '................................',
+  '................................',
+  '................................',
+]
+
+const MASCOT_CHIP = [
+  '................................',
+  '................................',
+  '......CC......CC......CC........',
+  '......CC......CC......CC........',
+  '......CC......CC......CC........',
+  '...iiiiiiiiiiiiiiiiiiii.........',
+  '..iMMMMMMMMMMMMMMMMMMMMi........',
+  '..iMmmmmmmmmmmmmmmmmmmMi........',
+  '..iMmCCCCCCCCCCCCCCCCmMi........',
+  '..iMmCKKKKKKKKKKKKKKCmMi........',
+  '..iMmCKWWWWWWWWWWWWKCmMi....CC..',
+  '..iMmCKWcccccccccccWKCmMi...CC..',
+  '..iMmCKWcAcAcAcAcAcWKCmMi...CC..',
+  '..iMmCKWcccccccccccWKCmMi...CC..',
+  '..iMmCKWWWWWWWWWWWWKCmMi....CC..',
+  '..iMmCKKKKKKKKKKKKKKCmMi........',
+  '..iMmCCCCCCCCCCCCCCCCmMi........',
+  '..iMmmmmmmmmmmmmmmmmmmMi........',
+  '..iMMMMMMMMMMMMMMMMMMMMi........',
+  '...iiiiiiiiiiiiiiiiiiii.........',
+  '......CC......CC......CC........',
+  '......CC......CC......CC........',
+  '......CC......CC......CC........',
+  '................................',
+  '................................',
+  '................................',
+  '................................',
+  '................................',
+  '................................',
+  '................................',
   '................................',
   '................................',
 ]
@@ -336,6 +424,8 @@ const ASSETS = {
   'mascot-bull': MASCOT_BULL,
   'mascot-bear': MASCOT_BEAR,
   'mascot-lost-bull': MASCOT_LOST_BULL,
+  'mascot-owl': MASCOT_OWL,
+  'mascot-chip': MASCOT_CHIP,
 }
 
 await fs.mkdir(OUT, { recursive: true })
